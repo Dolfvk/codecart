@@ -1,0 +1,37 @@
+/**
+ * BLOK 1 — Oefening 3: Voorraad- en Bestelregels (===, &&, || en if/else)
+ */
+
+// Verander deze testwaarden gerust om verschillende situaties (edge cases!) te testen:
+const stock = 3;
+const requestedQuantity = 2;
+const isAccountBlocked = false;
+
+// 1. WORKED EXAMPLE: Logische operatoren combineren
+// Een klant mag alleen bestellen als er voorraad is, het aantal minimaal 1 is,
+// het aantal op voorraad past ÉN het account niet geblokkeerd is:
+const canOrder =
+  stock > 0 && requestedQuantity > 0 && requestedQuantity <= stock && !isAccountBlocked;
+
+console.log('Bestelling toegestaan?', canOrder);
+
+// Draai dit bestand in de terminal met:
+// npm run run blok-1/exercises/03-stock-decisions.js
+
+// 2. JOUW BEURT (TODO):
+// Schrijf een if / else if / else-structuur die een variabele 'deliveryMessage' vult:
+// - Als stock === 0           -> 'Niet leverbaar'
+// - Als requestedQuantity > stock -> 'Onvoldoende voorraad voor dit aantal'
+// - Als stock < 5             -> 'Laatste stuks! Morgen in huis'
+// - Anders                    -> 'Direct uit voorraad leverbaar'
+
+let deliveryMessage = '';
+
+// TODO: Vul hier je if / else if / else in:
+
+console.log('Leverstatus:', deliveryMessage);
+
+// GIT-STAP NA AFLOOP (lokaal in de terminal):
+// git status
+// git add blok-1/exercises/03-stock-decisions.js
+// git commit -m "feat: complete exercise 03 stock decisions"

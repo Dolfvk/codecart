@@ -1,0 +1,24 @@
+{
+  "name": "codecart-starter",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "CodeCart oefen-webshop & opdrachten voor JavaScript, TypeScript & Git richting Test Automation",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "run": "tsx",
+    "check:blok1": "tsx blok-1/check-blok1.js",
+    "check:blok2": "tsx blok-2/check-blok2.js",
+    "check:blok3": "tsx blok-3/check-blok3.ts",
+    "check:blok4": "tsx blok-4/check-blok4.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "prettier": "^3.4.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3",
+    "vite": "^6.0.7"
+  }
+}

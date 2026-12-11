@@ -1,0 +1,43 @@
+/**
+ * BLOK 3 — Oefening 3 (Verdieping): `readonly`, Discriminated Unions & Type Narrowing
+ * Draai dit bestand in de terminal met:
+ *   npm run run blok-3/exercises/03-readonly-and-type-guards.ts
+ */
+
+// 1. WORKED EXAMPLE — `readonly` beschermt ID's tegen onbedoeld overschrijven
+interface CatalogItem {
+  readonly id: number;
+  name: string;
+  price: number;
+}
+
+const mouse: CatalogItem = { id: 103, name: 'Ergonomische Muis', price: 49.5 };
+mouse.price = 44.5; // Prijs aanpassen mag
+// EXPERIMENT (Investigate): Haal de `//` op de volgende regel even weg en bekijk Error Lens!
+// mouse.id = 999;
+
+console.log('CatalogItem:', mouse);
+
+// 2. WORKED EXAMPLE — Discriminated Union (superkrachtig voor test- en betaalresultaten!)
+type PaymentResult = { ok: true; txId: string; amount: number } | { ok: false; reason: string };
+
+function describePayment(result: PaymentResult): string {
+  // Zodra je op `result.ok` checkt, weet TypeScript automatisch welke velden bestaan!
+  if (result.ok) {
+    return `Betaling geslaagd (${result.txId}): €${result.amount.toFixed(2)}`;
+  }
+  return `Betaling mislukt: ${result.reason}`;
+}
+
+console.log(describePayment({ ok: true, txId: 'TX-4821', amount: 44.5 }));
+console.log(describePayment({ ok: false, reason: 'Onvoldoende saldo' }));
+
+// 3. JOUW BEURT (TODO):
+// a) Definieer een discriminated union `StockCheckResult`:
+//    - `{ available: true; remaining: number }`
+//    - `{ available: false; restockDate?: string }`
+// b) Schrijf een functie `formatStockCheck(result: StockCheckResult): string` zonder `any` te gebruiken:
+//    - Bij `available: true` -> bijv. "Op voorraad (nog 4 stuks)"
+//    - Bij `available: false` met `restockDate` -> bijv. "Uitverkocht — verwacht op 20-12-2026"
+//    - Bij `available: false` zonder `restockDate` -> "Tijdelijk uitverkocht"
+// c) Test alle drie de varianten met `console.log` en controleer met `npm run typecheck`.

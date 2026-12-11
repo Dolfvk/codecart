@@ -1,0 +1,32 @@
+/**
+ * BLOK 2 — Oefening 1: Functies, Arrow Functions & de 'return'-valkuil
+ * Draai dit bestand met:
+ *   npm run run blok-2/exercises/01-functions-and-return.js
+ */
+
+// 1. PREDICT & INVESTIGATE: Wat is het verschil tussen onderstaande twee functies?
+function printTotalWrong(price, quantity) {
+  console.log(price * quantity); // Print wel naar het scherm, maar geeft NIETS terug!
+}
+
+function calculateLineTotal(price, quantity) {
+  if (quantity <= 0) {
+    return 0;
+  }
+  return price * quantity; // Geeft het getal terug aan de aanroeper
+}
+
+const wrongResult = printTotalWrong(25, 2);
+const rightResult = calculateLineTotal(25, 2);
+
+console.log('Waarde van wrongResult:', wrongResult); // undefined!
+console.log('Waarde van rightResult:', rightResult); // 50
+
+// 2. JOUW BEURT (TODO):
+// a) Schrijf een functie 'applyPercentageDiscount(amount, percentage)' die het bedrag NA korting teruggeeft (return!).
+//    Voorbeeld: applyPercentageDiscount(100, 15) geeft 85 terug.
+// b) Schrijf een korte arrow function 'formatEuro' die van een getal een nette prijs maakt:
+//    const formatEuro = (amount) => ...  (bijv. "€85.00" met amount.toFixed(2))
+// c) Roep beide functies aan en print het eindresultaat.
+
+// Schrijf hieronder jouw code:
