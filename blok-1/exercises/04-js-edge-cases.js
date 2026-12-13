@@ -19,7 +19,7 @@ console.log('0.1 + 0.2 =', sum);
 console.log('Is 0.1 + 0.2 === 0.3?', sum === 0.3);
 
 // Draai dit bestand dan in de terminal met:
-// npm run run blok-1/exercises/04-js-edge-cases.js
+// npx tsx blok-1/exercises/04-js-edge-cases.js
 
 // 3. JOUW BEURT (TODO):
 // a) Reken `itemA` en `itemB` om naar gehele centen (`Math.round(bedrag * 100)`), tel ze op

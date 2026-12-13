@@ -10,7 +10,7 @@ cartQuantity += 1;
 console.log(`Welkom bij ${shopName}! Aantal artikelen: ${cartQuantity}`);
 
 // Draai dit bestand dan in de terminal met:
-// npm run run blok-1/exercises/01-cart-counter.js
+// npx tsx blok-1/exercises/01-cart-counter.js
 
 // 2. JOUW BEURT (TODO):
 // a) Maak een constante 'productName' met de waarde 'Draadloze Gaming Muis'

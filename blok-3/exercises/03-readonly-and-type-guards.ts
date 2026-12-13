@@ -1,7 +1,7 @@
 /**
  * BLOK 3 — Oefening 3 (Verdieping): `readonly`, Discriminated Unions & Type Narrowing
  * Draai dit bestand in de terminal met:
- *   npm run run blok-3/exercises/03-readonly-and-type-guards.ts
+ *   npx tsx blok-3/exercises/03-readonly-and-type-guards.ts
  */
 
 // 1. WORKED EXAMPLE — `readonly` beschermt ID's tegen onbedoeld overschrijven

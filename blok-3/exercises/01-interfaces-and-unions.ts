@@ -1,7 +1,7 @@
 /**
  * BLOK 3 — Oefening 1: Interfaces, Optionele Properties (?) & Union Types
  * Draai dit bestand met:
- *   npm run run blok-3/exercises/01-interfaces-and-unions.ts
+ *   npx tsx blok-3/exercises/01-interfaces-and-unions.ts
  */
 
 // 1. WORKED EXAMPLE: Union type + Interface met een optioneel veld

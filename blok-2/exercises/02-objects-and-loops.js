@@ -1,7 +1,7 @@
 /**
  * BLOK 2 — Oefening 2: Product-objecten & for...of Loops
  * Draai dit bestand met:
- *   npm run run blok-2/exercises/02-objects-and-loops.js
+ *   npx tsx blok-2/exercises/02-objects-and-loops.js
  */
 
 const products = [

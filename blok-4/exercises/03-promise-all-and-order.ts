@@ -1,7 +1,7 @@
 /**
  * BLOK 4 — Oefening 3 (Verdieping): Sequentieel `await` vs. Parallel `Promise.all`
  * Draai dit bestand in de terminal met:
- *   npm run run blok-4/exercises/03-promise-all-and-order.ts
+ *   npx tsx blok-4/exercises/03-promise-all-and-order.ts
  */
 
 import { verifyStockInWarehouse } from '../codecart-checkout/helpers/shopSimulator';

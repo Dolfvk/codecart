@@ -16,7 +16,7 @@ const canOrder =
 console.log('Bestelling toegestaan?', canOrder);
 
 // Draai dit bestand in de terminal met:
-// npm run run blok-1/exercises/03-stock-decisions.js
+// npx tsx blok-1/exercises/03-stock-decisions.js
 
 // 2. JOUW BEURT (TODO):
 // Schrijf een if / else if / else-structuur die een variabele 'deliveryMessage' vult:

@@ -1,7 +1,7 @@
 /**
  * BLOK 2 — Oefening 4 (Verdieping): Object-referenties & Method Chaining
  * Draai dit bestand in de terminal met:
- *   npm run run blok-2/exercises/04-reference-and-chaining.js
+ *   npx tsx blok-2/exercises/04-reference-and-chaining.js
  */
 
 // 1. PREDICT & RUN — Referentie-valkuil bij testdata!

@@ -14,7 +14,7 @@ const buggyQuantity = rawQuantityFromInput + 1;
 console.log('Zonder conversie ("2" + 1):', buggyQuantity);
 
 // Draai dit bestand dan in de terminal met:
-// npm run run blok-1/exercises/02-types-and-strings.js
+// npx tsx blok-1/exercises/02-types-and-strings.js
 
 // 2. JOUW BEURT (TODO):
 // a) Zet 'rawQuantityFromInput' om naar een écht getal met Number(...) en sla dit op in 'cleanQuantity'

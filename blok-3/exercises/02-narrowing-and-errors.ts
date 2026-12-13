@@ -1,7 +1,7 @@
 /**
  * BLOK 3 — Oefening 2: Narrowing (.find() kan undefined zijn!) & try / catch
  * Draai dit bestand met:
- *   npm run run blok-3/exercises/02-narrowing-and-errors.ts
+ *   npx tsx blok-3/exercises/02-narrowing-and-errors.ts
  */
 
 interface MiniProduct {

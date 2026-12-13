@@ -1,7 +1,7 @@
 /**
  * BLOK 4 — Oefening 2: Asynchrone fouten opvangen met `async/await` & `try / catch`
  * Draai dit bestand met:
- *   npm run run blok-4/exercises/02-async-try-catch.ts
+ *   npx tsx blok-4/exercises/02-async-try-catch.ts
  */
 
 function wait(ms: number): Promise<void> {

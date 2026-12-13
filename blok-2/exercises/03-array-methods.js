@@ -1,7 +1,7 @@
 /**
  * BLOK 2 — Oefening 3: Moderne Array-methodes (.filter, .find, .map, .some)
  * Draai dit bestand met:
- *   npm run run blok-2/exercises/03-array-methods.js
+ *   npx tsx blok-2/exercises/03-array-methods.js
  */
 
 const catalog = [

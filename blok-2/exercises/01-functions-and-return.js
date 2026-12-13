@@ -1,7 +1,7 @@
 /**
  * BLOK 2 — Oefening 1: Functies, Arrow Functions & de 'return'-valkuil
  * Draai dit bestand met:
- *   npm run run blok-2/exercises/01-functions-and-return.js
+ *   npx tsx blok-2/exercises/01-functions-and-return.js
  */
 
 // 1. PREDICT & INVESTIGATE: Wat is het verschil tussen onderstaande twee functies?

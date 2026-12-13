@@ -1,7 +1,7 @@
 /**
  * BLOK 4 — Oefening 1: Promises & wat er misgaat als je `await` vergeet!
  * Draai dit bestand met:
- *   npm run run blok-4/exercises/01-promises-and-await.ts
+ *   npx tsx blok-4/exercises/01-promises-and-await.ts
  */
 
 function wait(milliseconds: number): Promise<void> {
