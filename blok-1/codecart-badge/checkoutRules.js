@@ -68,8 +68,11 @@ export function evaluateOrder(unitPrice, quantity, stock, hasDiscountCode) {
   // =========================================================================
   // Denk als een tester: nu rekent de code gewoon door als een klant 10 muizen
   // invult terwijl er maar 4 op voorraad zijn!
-  // Uitbreiding: breid je logica zo uit dat bij `quantity > stock` (en stock > 0)
-  // de samenvatting een duidelijke voorraadwaarschuwing toont (of maximaal `stock` berekent).
+  // Uitbreiding: pas je logica aan zodat bij `quantity > stock` (en `stock > 0`):
+  // - óf `summaryText` hieronder een duidelijke voorraadwaarschuwing toont,
+  // - óf je vóór Stap 2a met een extra variabele (bijv. `let effectiveQuantity = quantity`)
+  //   het aantal begrenst op `stock` en `stockBadge` bijwerkt (zo blijven korting en
+  //   verzendkosten automatisch kloppen zonder code te herhalen).
 
   // Verander niets aan dit return-blok (de CodeCart webshop leest deze waarden uit):
   return {

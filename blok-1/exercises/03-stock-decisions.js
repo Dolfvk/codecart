@@ -20,10 +20,11 @@ console.log('Bestelling toegestaan?', canOrder);
 
 // 2. JOUW BEURT (TODO):
 // Schrijf een if / else if / else-structuur die een variabele 'deliveryMessage' vult:
-// - Als stock === 0           -> 'Niet leverbaar'
+// - Als stock === 0               -> 'Niet leverbaar'
+// - Als requestedQuantity <= 0    -> 'Ongeldig aantal'
 // - Als requestedQuantity > stock -> 'Onvoldoende voorraad voor dit aantal'
-// - Als stock < 5             -> 'Laatste stuks! Morgen in huis'
-// - Anders                    -> 'Direct uit voorraad leverbaar'
+// - Als stock < 5                 -> 'Laatste stuks! Morgen in huis'
+// - Anders                        -> 'Direct uit voorraad leverbaar'
 
 let deliveryMessage = '';
 
