@@ -5,7 +5,7 @@
  */
 
 // 1. PREDICT & RUN — Referentie-valkuil bij testdata!
-//    Voorspel: welke prijs print `baseProduct.price` op regel 15?
+//    Voorspel: welke prijs print `baseProduct.price` op regel 14?
 const baseProduct = { id: 103, name: 'Ergonomische Muis', price: 49.5, stock: 12 };
 const discountedCopy = baseProduct; // Let op: geen echte kopie, maar dezelfde verwijzing!
 discountedCopy.price = 39.5;

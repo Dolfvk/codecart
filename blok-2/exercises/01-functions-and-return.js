@@ -20,11 +20,13 @@ const wrongResult = printTotalWrong(25, 2);
 const rightResult = calculateLineTotal(25, 2);
 
 console.log('Waarde van wrongResult:', wrongResult); // undefined!
+console.log('Rekenen met wrongResult (wrongResult * 2):', wrongResult * 2); // NaN!
 console.log('Waarde van rightResult:', rightResult); // 50
 
 // 2. JOUW BEURT (TODO):
 // a) Schrijf een functie 'applyPercentageDiscount(amount, percentage)' die het bedrag NA korting teruggeeft (return!).
-//    Voorbeeld: applyPercentageDiscount(100, 15) geeft 85 terug.
+//    Voorbeeld: applyPercentageDiscount(100, 15) geeft 85 terug; applyPercentageDiscount(50, 15) geeft 42.5 terug.
+//    (Rond dus niet af op hele euro's — formatEuro zorgt straks voor 2 decimalen.)
 // b) Schrijf een korte arrow function 'formatEuro' die van een getal een nette prijs maakt:
 //    const formatEuro = (amount) => ...  (bijv. "€85.00" met amount.toFixed(2))
 // c) Roep beide functies aan en print het eindresultaat.

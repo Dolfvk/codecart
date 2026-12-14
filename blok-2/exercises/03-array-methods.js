@@ -16,10 +16,11 @@ const affordableProducts = catalog.filter((product) => product.price < 80);
 console.log('Onder €80:', affordableProducts);
 
 // 2. JOUW BEURT (TODO):
-// a) Gebruik .find() om het product met id === 104 op te zoeken in 'webcamProduct'
-//    (En denk na: wat geeft .find() terug als je zoekt op id === 999?)
-// b) Gebruik .map() om een array 'priceLabels' te maken met strings zoals:
-//    "Mechanisch Toetsenbord (€89.95)"
-// c) Gebruik .some() om te controleren of er minstens één uitverkocht artikel (stock === 0) in catalog zit.
+// a) Gebruik .filter() om een array 'inStockProducts' te maken met alleen producten op voorraad (stock > 0).
+// b) Gebruik .find() om het product met id === 104 op te zoeken in 'webcamProduct',
+//    en zoek ook op id === 999 in 'missingProduct'. Print beide resultaten (wat krijg je bij 999?).
+// c) Gebruik .map() om een array 'priceLabels' te maken met strings zoals:
+//    "Mechanisch Toetsenbord (€89.95)" (tip: gebruik product.price.toFixed(2) voor altijd 2 decimalen)
+// d) Gebruik .some() om te controleren of er minstens één uitverkocht artikel (stock === 0) in catalog zit.
 
 // Schrijf hieronder jouw code:
