@@ -2,6 +2,15 @@
  * BLOK 2 — Oefening 3: Moderne Array-methodes (.filter, .find, .map, .some)
  * Draai dit bestand met:
  *   npx tsx blok-2/exercises/03-array-methods.js
+ *
+ * Korte uitleg (alle 4 krijgen een korte arrow function die per item iets checkt of omzet):
+ * - `.filter((p) => ...)`: geeft een NIEUWE array terug met alle matches (`[]` bij 0 matches).
+ * - `.find((p) => ...)`:   geeft het EERSTE matchende object terug, of `undefined` bij 0 matches.
+ * - `.map((p) => ...)`:    zet elk item om naar een nieuwe vorm (even lange array terug).
+ * - `.some((p) => ...)`:   geeft `true` of `false` terug (is er minstens één match?).
+ *
+ * Meer uitleg:
+ * - Array-methodes: https://javascript.info/array-methods
  */
 
 const catalog = [

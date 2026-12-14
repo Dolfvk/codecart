@@ -2,6 +2,16 @@
  * BLOK 2 — Oefening 1: Functies, Arrow Functions & de 'return'-valkuil
  * Draai dit bestand met:
  *   npx tsx blok-2/exercises/01-functions-and-return.js
+ *
+ * Korte uitleg:
+ * - Functie: herbruikbaar stuk code dat invoer (parameters) kan krijgen en een uitkomst teruggeeft.
+ * - return vs. console.log: `console.log()` toont alleen tekst op het scherm; `return` geeft de waarde
+ *   echt terug om verder mee te rekenen (zonder `return` geeft een functie `undefined` terug).
+ * - Arrow function (`=>`): kortere schrijfwijze voor een functie, bijv. `const double = (n) => n * 2;`
+ *
+ * Meer uitleg:
+ * - Functies: https://javascript.info/function-basics
+ * - Arrow functions: https://javascript.info/arrow-functions-basics
  */
 
 // 1. PREDICT & INVESTIGATE: Wat is het verschil tussen onderstaande twee functies?
