@@ -17,8 +17,14 @@ console.log('Zonder conversie ("2" + 1):', buggyQuantity);
 // npx tsx blok-1/exercises/02-types-and-strings.js
 
 // 2. JOUW BEURT (TODO):
+
 // a) Zet 'rawQuantityFromInput' om naar een écht getal met Number(...) en sla dit op in 'cleanQuantity'
 // b) Tel 1 op bij 'cleanQuantity' en sla het resultaat op in 'updatedQuantity' (moet 3 zijn, niet '21'!)
 // c) Bereken 'lineTotal' (unitPrice * updatedQuantity) en print het resultaat én het typeof naar de console.
 
 // Schrijf hieronder jouw code:
+const cleanQuantity = Number(rawQuantityFromInput);
+console.log(cleanQuantity);
+const updatedQuantity = cleanQuantity + 1;
+const lineTotal = unitPrice * updatedQuantity;
+console.log(lineTotal)
