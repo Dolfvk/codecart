@@ -25,6 +25,18 @@ const affordableProducts = catalog.filter((product) => product.price < 80);
 console.log('Onder €80:', affordableProducts);
 
 // 2. JOUW BEURT (TODO):
+const instockProducts = catalog.filter(product => product.stock > 0);
+const product104 = catalog.filter(product => product.id === 104);
+const product999 = catalog.filter(product => product.id === 999);
+const priceLabels = catalog.map(product => product.name + " " + "(" + product.price.toFixed(2) + ")");
+const uitverkocht = catalog.some(product => product.stock < 0);
+console.log(instockProducts)
+console.log(product104)
+console.log(product999)
+
+console.log(priceLabels)
+console.log(uitverkocht)
+
 // a) Gebruik .filter() om een array 'inStockProducts' te maken met alleen producten op voorraad (stock > 0).
 // b) Gebruik .find() om het product met id === 104 op te zoeken in 'webcamProduct',
 //    en zoek ook op id === 999 in 'missingProduct'. Print beide resultaten (wat krijg je bij 999?).

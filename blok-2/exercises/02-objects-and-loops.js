@@ -32,6 +32,19 @@ function getInStockNamesWithLoop(productList) {
 
 console.log('Op voorraad:', getInStockNamesWithLoop(products));
 
+function calculateTotalStockValue(productList) {
+    let productTotaal = 0;
+
+    for (let i = 0; i < productList.length; i++) {
+            productTotaal += productList[i].price * productList[i].stock;
+        
+    }
+
+    return productTotaal;
+}
+
+console.log(calculateTotalStockValue(products))
+
 // 2. JOUW BEURT (TODO):
 // Schrijf een functie 'calculateTotalStockValue(productList)' die met een for...of loop
 // van elk product (product.price * product.stock) bij elkaar optelt en het totaalbedrag returnt.

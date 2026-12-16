@@ -34,6 +34,10 @@ console.log('Rekenen met wrongResult (wrongResult * 2):', wrongResult * 2); // N
 console.log('Waarde van rightResult:', rightResult); // 50
 
 // 2. JOUW BEURT (TODO):
+   let formatEuro = (amount, percentage) => ((amount -(amount * (percentage /100))).toFixed(2))
+
+
+console.log(formatEuro(111,10))
 // a) Schrijf een functie 'applyPercentageDiscount(amount, percentage)' die het bedrag NA korting teruggeeft (return!).
 //    Voorbeeld: applyPercentageDiscount(100, 15) geeft 85 terug; applyPercentageDiscount(50, 15) geeft 42.5 terug.
 //    (Rond dus niet af op hele euro's — formatEuro zorgt straks voor 2 decimalen.)

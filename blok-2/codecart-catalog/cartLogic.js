@@ -21,7 +21,7 @@
  */
 export function getAvailableProducts(products) {
   // TODO: Pas 'true' aan zodat alleen producten met product.stock > 0 overblijven
-  return products.filter((product) => true);
+  return products.filter((product) => product.stock > 0);
 }
 
 // ============================================================================
@@ -33,7 +33,7 @@ export function getAvailableProducts(products) {
  */
 export function findProductById(products, targetId) {
   // TODO: Zoek en return het product waarbij product.id === targetId
-  return undefined;
+  return products.find(product => product.id === targetId) || null;
 }
 
 /**
@@ -45,7 +45,7 @@ export function searchProductsByCategory(products, categoryName) {
     return products;
   }
   // TODO: Gebruik .filter() om alleen producten met product.category === categoryName terug te geven
-  return products;
+  return products.filter(product => product.category === categoryName);
 }
 
 // ============================================================================
@@ -58,9 +58,21 @@ export function searchProductsByCategory(products, categoryName) {
  *   - subtotal: totaalbedrag (som van item.price * item.quantity)
  *   - freeShipping: boolean (true als subtotal >= 50, anders false)
  */
+
+
 export function getCartSummary(cartItems) {
   let itemCount = 0;
   let subtotal = 0;
+  let freeShipping = false;
+
+  for(let i = 0; i < cartItems.length; i++){
+    cartItems[i]
+    subtotal += cartItems[i].price * cartItems[i].quantity;
+    itemCount += cartItems[i].quantity;
+  }
+  if(subtotal >= 50){
+    freeShipping = true;
+  }
 
   // TODO: Loop met `for (const item of cartItems)` door het mandje
   //       en tel quantity en (price * quantity) op.
@@ -68,8 +80,9 @@ export function getCartSummary(cartItems) {
   return {
     itemCount,
     subtotal,
-    freeShipping: false // TODO: maak dit true vanaf €50,-
+    freeShipping // TODO: maak dit true vanaf €50,-
   };
+
 }
 
 // ============================================================================

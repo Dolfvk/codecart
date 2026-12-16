@@ -38,6 +38,19 @@ const demoCustomer: CodeCartUser = {
 console.log(formatWelcomeBanner(demoCustomer));
 
 // 2. JOUW BEURT (TODO):
+
+type OrderStatus = 'draft' | 'paid' | 'shipped';
+interface OrderSummary{
+  orderId: string;
+  totalAmount: number;
+  status: OrderStatus;
+  trackingCode?: string;
+
+}
+
+function describeOrder(order: OrderSummary): string{
+  return order.orderId;
+}
 // a) Maak een union type 'OrderStatus' dat alleen 'draft' | 'paid' | 'shipped' toestaat.
 // b) Maak een interface 'OrderSummary' met:
 //    - orderId: string
@@ -46,3 +59,10 @@ console.log(formatWelcomeBanner(demoCustomer));
 //    - trackingCode?: string (optioneel!)
 // c) Schrijf een getypeerde functie 'describeOrder(order: OrderSummary): string'
 //    en test bewust wat Error Lens doet als je status: 'verloren' probeert mee te geven!
+const Order: OrderSummary = {
+  orderId: '10',
+  totalAmount: 20,
+  status: 'paid'
+}
+console.log(describeOrder(Order));
+
