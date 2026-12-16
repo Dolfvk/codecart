@@ -46,5 +46,18 @@ function reserveStock(productId: number, requestedQty: number): string {
 // Roep hieronder `reserveStock(2, 1)` én `reserveStock(1, 2)` aan binnen een `try / catch`-blok,
 // zodat het script NIET crasht bij de uitverkochte Laptop Standaard, maar netjes de foutboodschap
 // print met `if (error instanceof Error) { console.log(error.message); }`.
+function test() {
+    try {
+        reserveStock(1111111111111111, 2);
+        reserveStock(2, 1);
+    } catch (error) { 
+        if (error instanceof Error) {
+            console.error(error.message); 
+        } else {
+            console.error("An unknown error occurred:", error);
+        }
+    }
+}
 
-console.log('Test jouw try / catch hieronder:');
+console.log('Test jouw try / catch hieronder:' );
+test();

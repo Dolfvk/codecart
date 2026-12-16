@@ -1,4 +1,5 @@
 import { CartItem, Coupon, Product } from '../models/shopTypes';
+export class CartPage {} ;
 
 /**
  * PRAKTIJKOPDRACHT BLOK 3 — Modulaire TypeScript `ShoppingCart` class
@@ -67,10 +68,9 @@ export class ShoppingCart {
   // =========================================================================
   // STAP 2 — FADED GUIDANCE: Verwijder een artikel op basis van productId
   // =========================================================================
-  removeItemById(productId: number): void {
-    // TODO: Gebruik `this.items = this.items.filter(...)` zodat alleen items
-    //       overblijven waarvan `item.product.id !== productId`
-  }
+removeItemById(productId: number): void {
+    this.items = this.items.filter(item => item.product.id !== productId);
+}
 
   // =========================================================================
   // STAP 3 — ZELFSTANDIG: Kortingscode valideren & totaalbedrag na korting
@@ -83,10 +83,23 @@ export class ShoppingCart {
    * 4. Geef het nieuwe eindbedrag terug (tip: werk `getFinalTotal()` hieronder uit
    *    en roep `return this.getFinalTotal();` aan zodat je de kortingsformule maar op 1 plek schrijft!).
    */
+  
+ 
+
   applyCoupon(coupon: Coupon): number {
-    // TODO: Implementeer de controles (throw new Error), sla activeCoupon op en return het eindbedrag
-    return this.getSubtotal();
+    if (coupon.isExpired === true){
+      throw new Error("coupon is expired");
+    }
+    if(this.getSubtotal() === 0){
+      throw new Error("winkelmand is empty");
+
+    }
+    else{
+      this.activeCoupon = coupon;
+    }
+    return this.getFinalTotal();
   }
+  
 
   /**
    * Berekent het eindbedrag na toepassing van `this.activeCoupon` (als die aanwezig is):
@@ -96,15 +109,32 @@ export class ShoppingCart {
    * - Zorg dat het eindbedrag nooit onder `0` duikt (bijv. met `Math.max(0, subtotal - discount)`).
    */
   getFinalTotal(): number {
-    // TODO: Bereken het eindbedrag rekening houdend met `this.activeCoupon`
-    return this.getSubtotal();
+  const subtotal = this.getSubtotal();
+  const coupon = this.activeCoupon;
+
+  if (!coupon || coupon.isExpired || subtotal === 0) {
+    return subtotal;
   }
+
+  if (coupon.type === 'percentage') {
+    return subtotal * (1 - coupon.value / 100);
+  }
+
+  if (coupon.type === 'fixed') {
+    return Math.max(0, subtotal - coupon.value);
+  }
+
+  return subtotal;
+}
 
   /**
    * Geeft `true` terug als `this.getFinalTotal() >= 50`, anders `false`.
    */
   isEligibleForFreeShipping(): boolean {
     // TODO: Pas aan zodat bedragen vanaf €50,- recht geven op gratis verzending
+    if(this.getFinalTotal() >= 50){
+      return true;
+    }
     return false;
   }
 }
