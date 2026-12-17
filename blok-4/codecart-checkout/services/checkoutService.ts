@@ -91,13 +91,19 @@ export class CheckoutService {
    * 1. Filter eerst alle items met `item.quantity <= 0` weg met `.filter()`.
    * 2. Blijven er 0 geldige items over? Gooi dan binnen je `try`-blok een `Error('Winkelmand is leeg.')`
    *    (je `catch`-blok zet die automatisch om naar `{ orderNumber: 'N/A', paidAmount: 0, status: 'failed', ... }`).
+   * 
+   * 
    * 3. Controleer voor elk geldig item met `await verifyStockInWarehouse(item.product.id, item.quantity)`
    *    of er voorraad is. Zo niet: gooi een `Error` met een duidelijke melding (je `catch` maakt er `status: 'failed'` van).
+   * 
    * 4. Bereken het totaalbedrag (`item.product.price * item.quantity` optellen) en tel er
    *    `€2.95` bij op als `input.giftWrap === true`.
+   * 
+   * 
    * 5. Betaalregel: bij `input.paymentMethod === 'achteraf'` mag het totaalbedrag
    *    (inclusief eventuele cadeauverpakking!) NIET `>= 250` zijn.
    *    Is het bedrag `250` of hoger? Gooi dan een `Error('Achteraf betalen mag alleen onder €250,-')`.
+   * 
    * 6. Roep `await simulatePaymentStep(totalAmount, input.paymentMethod)` aan binnen je `try / catch`
    *    (de teruggegeven transactiecode mag je optioneel opnemen in `message`).
    * 7. Geef bij succes een `OrderConfirmation` terug met:
@@ -108,7 +114,43 @@ export class CheckoutService {
    *      transactiecode hier optioneel in vermelden; het e-mailadres hoeft niet apart gevalideerd te worden)
    */
   async validateAndCheckout(input: CheckoutInput): Promise<OrderConfirmation> {
-    // TODO: Bouw hier zelfstandig de volledige asynchrone checkout-stroom (met try / catch)!
+    try{
+      let totalAmount = 0;
+      const items = input.items.filter(item => item.quantity > 0);
+      
+      if (items.length === 0) {
+        throw new Error('Winkelmand is leeg.');
+      }
+    for(let i=0; i < input.items.length; i++){  
+      const producten = input.items;
+    await verifyStockInWarehouse(producten[i].product.id, producten[i].quantity);
+    totalAmount += producten[i].product.price * producten[i].quantity;
+    }
+    if(input.giftWrap === true){
+      totalAmount += 2.95;
+    }
+
+    if(input.paymentMethod === 'achteraf' && totalAmount >= 250){
+      throw new Error("'Achteraf betalen mag alleen onder €250,-'");
+
+    }
+
+    await simulatePaymentStep(totalAmount, input.paymentMethod);
+    return {
+      orderNumber: 'cc',
+      paidAmount: totalAmount,
+      status: 'confirmed',
+      message: 'het werkt'
+    };
+  
+  }
+    catch(error){
+    if(error instanceof Error){
+      return { orderNumber: 'N/A', paidAmount: 0, status: 'failed', message: error };
+
+    }
+  }
+    
     return {
       orderNumber: 'N/A',
       paidAmount: 0,
