@@ -27,6 +27,8 @@ async function runDemo(): Promise<void> {
   console.log('Zonder await krijg je een tegoedbon:', withoutAwait);
 
   // 2. JOUW BEURT (TODO):
+  const readyText = await calculateWarehouseReadyMessage('Mechanisch toetsenbord');
+  console.log('Met await krijg je een tegoedbon:', readyText);
   // Roep `calculateWarehouseReadyMessage('Mechanisch Toetsenbord')` nog eens aan,
   // maar nu MÉT `await`, sla het resultaat op in `readyText` en print deze!
   // (Laat stap 1 staan, dan zie je het verschil direct onder elkaar in de terminal.)

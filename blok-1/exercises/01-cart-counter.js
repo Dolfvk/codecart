@@ -28,3 +28,8 @@ console.log(`Welkom bij ${shopName}! Aantal artikelen: ${cartQuantity}`);
 //    "3x Draadloze Gaming Muis in winkelmand (€49.95 per stuk)"
 
 // Schrijf hieronder jouw code:
+const productName = 'Draadloze Gaming Muis';
+const unitPrice = 49.95;
+cartQuantity += 2;
+const cartMessage = `${cartQuantity}x ${productName} in winkelmand (€${unitPrice} per stuk)`;
+console.log(cartMessage);
